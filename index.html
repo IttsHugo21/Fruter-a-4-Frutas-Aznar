@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frutas Aznar - Calidad y Frescura en Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a7c2c;
+            --secondary: #8bc34a;
+            --accent: #ff9800;
+            --text-dark: #333;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-bold text-[#4a7c2c] font-handwriting">Frutas Aznar</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 font-medium">
+                        <a href="#inicio" class="text-gray-700 hover:text-[#4a7c2c] transition">Inicio</a>
+                        <a href="#servicios" class="text-gray-700 hover:text-[#4a7c2c] transition">Servicios</a>
+                        <a href="#contacto" class="text-gray-700 hover:text-[#4a7c2c] transition">Contacto</a>
+                        <a href="tel:636922815" class="bg-[#4a7c2c] text-white px-5 py-2 rounded-full hover:bg-[#3d6624] transition flex items-center">
+                            <i class="fas fa-phone-alt mr-2 text-sm"></i> 636 92 28 15
+                        </a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMenu()" class="text-gray-700 p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" onclick="toggleMenu()" class="block px-3 py-2 text-gray-700">Inicio</a>
+                <a href="#servicios" onclick="toggleMenu()" class="block px-3 py-2 text-gray-700">Servicios</a>
+                <a href="#contacto" onclick="toggleMenu()" class="block px-3 py-2 text-gray-700">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient h-[80vh] flex items-center justify-center text-center text-white pt-20">
+        <div class="max-w-4xl px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg">Del huerto a tu mesa</h1>
+            <p class="text-xl md:text-2xl mb-8 font-light drop-shadow-md">Fruta fresca, verduras de temporada y trato familiar en el corazón de las Delicias.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#servicios" class="bg-white text-[#4a7c2c] font-bold py-4 px-10 rounded-full text-lg hover:bg-gray-100 transition shadow-xl">Ver Servicios</a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=C.+de+las+Delicias,+31,+50017+Zaragoza" target="_blank" class="bg-orange-500 text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-orange-600 transition shadow-xl">Cómo Llegar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información de Contacto Rápida -->
+    <section class="py-12 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="flex items-center space-x-4 p-4">
+                <div class="bg-green-100 p-4 rounded-full text-[#4a7c2c]">
+                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900">Ubicación</h3>
+                    <p class="text-gray-600">C. de las Delicias, 31-33, Zaragoza</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 p-4">
+                <div class="bg-green-100 p-4 rounded-full text-[#4a7c2c]">
+                    <i class="fas fa-clock text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900">Horario Hoy</h3>
+                    <p class="text-gray-600">09:00 - 14:00 | 17:00 - 20:00</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 p-4">
+                <div class="bg-green-100 p-4 rounded-full text-[#4a7c2c]">
+                    <i class="fas fa-star text-2xl text-yellow-500"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-900">Valoración</h3>
+                    <p class="text-gray-600">3,9 estrellas (10 reseñas)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">¿Cómo quieres comprar?</h2>
+            <div class="w-24 h-1 bg-[#4a7c2c] mx-auto mb-16"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="bg-blue-50 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-blue-600">
+                        <i class="fas fa-store text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Compra en Tienda</h3>
+                    <p class="text-gray-600 leading-relaxed">Ven a visitarnos en el Mercado de Delicias. Selecciona tú mismo las mejores piezas con nuestro asesoramiento personal.</p>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="bg-orange-50 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-orange-600">
+                        <i class="fas fa-shopping-bag text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Recogida en Tienda</h3>
+                    <p class="text-gray-600 leading-relaxed">Haz tu pedido por teléfono y lo tendremos listo para que pases a recogerlo sin esperar colas.</p>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 card-hover">
+                    <div class="bg-green-50 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 text-green-600">
+                        <i class="fas fa-truck text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">A Domicilio</h3>
+                    <p class="text-gray-600 leading-relaxed">Llevamos la frescura a tu puerta. Repartimos en todo el barrio y zonas cercanas para tu máxima comodidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación y Mapa -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl font-bold mb-6 text-gray-900">Encuéntranos</h2>
+                    <p class="text-lg text-gray-600 mb-8">Estamos situados en el Mercado, Delicias 3, una ubicación privilegiada en Zaragoza donde lo tradicional se encuentra con la máxima calidad.</p>
+                    
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marked-alt mt-1.5 text-[#4a7c2c] mr-4"></i>
+                            <span>C. de las Delicias, 31-33, y 38-41, 50017 Zaragoza</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-volume mt-1.5 text-[#4a7c2c] mr-4"></i>
+                            <span>636 92 28 15 (Llámanos para pedidos)</span>
+                        </li>
+                    </ul>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                        <h4 class="font-bold mb-3 flex items-center"><i class="fas fa-clock mr-2"></i> Horarios Detallados:</h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>Lunes - Viernes:</div>
+                            <div class="text-right">09:00 - 14:00 | 17:00 - 20:00</div>
+                            <div>Sábados:</div>
+                            <div class="text-right">09:00 - 14:30</div>
+                            <div>Domingos:</div>
+                            <div class="text-right text-red-500">Cerrado</div>
+                        </div>
+                        <p class="mt-4 text-xs text-gray-400 font-italic">* Los horarios pueden variar en días festivos como Lunes de Pascua.</p>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full h-[450px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.656811252115!2d-0.9069156234384501!3d41.64155187126839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5914fa64687b33%3A0x4a938be9852f8623!2sC.%20de%20las%20Delicias%2C%2031%2C%2050017%20Zaragoza!5e0!3m2!1ses!2ses!4v1713184500000!5m2!1ses!2ses" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="text-3xl font-bold font-handwriting text-green-400 mb-6 block">Frutas Aznar</span>
+                    <p class="text-gray-400 max-w-sm">Más de 20 años ofreciendo la mejor selección de frutas y verduras en el barrio de las Delicias. Calidad, cercanía y salud en cada bocado.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#inicio" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Nuestros Servicios</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition">Dónde Estamos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Legal</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><button onclick="openModal('aviso-legal')" class="hover:text-white transition">Aviso Legal</button></li>
+                        <li><button onclick="openModal('privacidad')" class="hover:text-white transition">Privacidad</button></li>
+                        <li><button onclick="openModal('cookies')" class="hover:text-white transition">Política de Cookies</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:row justify-between items-center text-gray-500 text-sm text-center">
+                <p>&copy; 2024 Frutas Aznar. Todos los derechos reservados.</p>
+                <div class="mt-4 flex space-x-6">
+                    <i class="fab fa-facebook-f hover:text-white cursor-pointer"></i>
+                    <i class="fab fa-instagram hover:text-white cursor-pointer"></i>
+                    <i class="fab fa-whatsapp hover:text-white cursor-pointer" onclick="window.open('https://wa.me/34636922815')"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: AVISO LEGAL -->
+    <div id="aviso-legal" class="modal">
+        <div class="bg-white max-w-4xl mx-auto p-10 rounded-2xl relative">
+            <button onclick="closeModal('aviso-legal')" class="absolute top-5 right-5 text-gray-500 hover:text-black">
+                <i class="fas fa-times-circle text-3xl"></i>
+            </button>
+            <h2 class="text-3xl font-bold mb-6 border-b pb-4">Aviso Legal</h2>
+            <div class="prose prose-green max-w-none text-gray-700 space-y-4 text-justify">
+                <p>En cumplimiento de lo dispuesto en la Ley 34/2002 de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSICE), se informan los siguientes datos identificativos del titular de esta web:</p>
+                <ul class="list-disc pl-5">
+                    <li><strong>Titular:</strong> Frutas Aznar</li>
+                    <li><strong>Dirección:</strong> C. de las Delicias, 31-33, 50017 Zaragoza</li>
+                    <li><strong>CIF/NIF:</strong> [Pendiente de completar por titular]</li>
+                    <li><strong>Teléfono:</strong> 636 92 28 15</li>
+                </ul>
+                <p>Frutas Aznar no asume responsabilidad derivada del uso incorrecto o ilícito de la información aparecida en sus páginas de Internet. El acceso a la web no implica relación comercial entre el usuario y Frutas Aznar.</p>
+                <p>La propiedad intelectual de los textos y elementos visuales pertenece a sus respectivos autores o ha sido licenciada para este uso promocional.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PRIVACIDAD -->
+    <div id="privacidad" class="modal">
+        <div class="bg-white max-w-4xl mx-auto p-10 rounded-2xl relative">
+            <button onclick="closeModal('privacidad')" class="absolute top-5 right-5 text-gray-500 hover:text-black">
+                <i class="fas fa-times-circle text-3xl"></i>
+            </button>
+            <h2 class="text-3xl font-bold mb-6 border-b pb-4">Política de Privacidad</h2>
+            <div class="prose prose-green max-w-none text-gray-700 space-y-4 text-justify">
+                <p><strong>Responsable del Tratamiento:</strong> Frutas Aznar</p>
+                <p><strong>Finalidad:</strong> Gestionar las solicitudes de información, pedidos telefónicos y atención al cliente.</p>
+                <p><strong>Legitimación:</strong> Consentimiento del interesado o ejecución de una relación precontractual/contractual.</p>
+                <p><strong>Destinatarios:</strong> No se cederán datos a terceros, salvo obligación legal.</p>
+                <p><strong>Derechos:</strong> Podrá ejercer sus derechos de acceso, rectificación, supresión y otros derechos enviando un escrito a la dirección de nuestra tienda o contactando vía telefónica.</p>
+                <p>Sus datos personales serán tratados con absoluta confidencialidad y guardados con las medidas de seguridad necesarias para evitar su alteración o acceso no autorizado conforme al Reglamento (UE) 2016/679 (RGPD).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: COOKIES -->
+    <div id="cookies" class="modal">
+        <div class="bg-white max-w-4xl mx-auto p-10 rounded-2xl relative">
+            <button onclick="closeModal('cookies')" class="absolute top-5 right-5 text-gray-500 hover:text-black">
+                <i class="fas fa-times-circle text-3xl"></i>
+            </button>
+            <h2 class="text-3xl font-bold mb-6 border-b pb-4">Política de Cookies</h2>
+            <div class="prose prose-green max-w-none text-gray-700 space-y-4 text-justify">
+                <p>Esta página web utiliza cookies técnicas para garantizar el correcto funcionamiento del sitio. Una cookie es un pequeño archivo de texto que se almacena en su navegador.</p>
+                <p><strong>Tipos de cookies que utilizamos:</strong></p>
+                <ul class="list-disc pl-5">
+                    <li><strong>Cookies Técnicas:</strong> Estrictamente necesarias para el uso del portal.</li>
+                    <li><strong>Cookies de Análisis:</strong> (Si se instalara Google Analytics) Para medir el rendimiento del tráfico.</li>
+                </ul>
+                <p>Usted puede configurar su navegador para bloquear o ser avisado de la presencia de cookies, aunque es posible que partes de la web no funcionen correctamente si lo hace.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Bloquear scroll
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restaurar scroll
+        }
+
+        // Cerrar modales si se hace clic fuera del contenido
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
